@@ -1,4 +1,5 @@
 # Snake Game Advanced
+# Adjusting changes
 
 from pathlib import Path
 import turtle
