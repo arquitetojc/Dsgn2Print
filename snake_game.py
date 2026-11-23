@@ -11,12 +11,12 @@ delay = 0.1
 score = 0
 new_high_score_reached = False
 
-# Save and read records.txt in the exact same folder as this script
+# Save and read snake_records.txt in the exact same folder as this script
 RECORDS_FILE = Path(__file__).resolve().parent / "snake_records.txt"
 
 
 def load_high_score() -> int:
-    """Read existing records.txt and return the highest recorded score."""
+    """Read existing snake_records.txt and return the highest recorded score."""
     if not RECORDS_FILE.exists():
         return 0
 
