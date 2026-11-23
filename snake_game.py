@@ -1,10 +1,21 @@
-from pathlib import Path
+"""
+Written by: Jose-Claudio
+Date: 07 Nov 2026
+
+CST8279 | Final Assignment
+
+Simple Python Game
+"""
+
+import turtle
 import random
 import time
-import turtle
+
+from pathlib import Path # https://www.geeksforgeeks.org/python/pathlib-module-in-python/
 
 DELAY = 0.1
-RECORDS_FILE = Path(__file__).resolve().parent / "snake_records.txt"
+RECORDS_FILE = Path(__file__).resolve().parent / "snake_records.txt" # Module 8 CST8279
+
 MOVES = {
     "up": (0, 20),
     "down": (0, -20),
@@ -18,7 +29,6 @@ high_score = 0
 beat_high_score = False
 segments = []
 
-
 def make_turtle(shape, color, pos=(0, 0)):
     t = turtle.Turtle()
     t.speed(0)
@@ -27,7 +37,6 @@ def make_turtle(shape, color, pos=(0, 0)):
     t.penup()
     t.goto(*pos)
     return t
-
 
 def load_high_score():
     if not RECORDS_FILE.exists():
@@ -43,12 +52,10 @@ def load_high_score():
                     continue
     return best
 
-
 def save_record(name, value):
     clean_name = (name or "").strip() or "Anonymous"
     with RECORDS_FILE.open("a", encoding="utf-8") as f:
         f.write(f"{clean_name}: {value}\n")
-
 
 def update_score():
     pen.clear()
@@ -58,11 +65,9 @@ def update_score():
         font=("Courier", 22, "normal"),
     )
 
-
 def set_direction(new_dir):
     if head.direction != OPPOSITES[new_dir]:
         head.direction = new_dir
-
 
 def reset_game():
     global score, beat_high_score
@@ -80,7 +85,6 @@ def reset_game():
     segments.clear()
     score = 0
     update_score()
-
 
 # Screen & border
 wn = turtle.Screen()
