@@ -1,0 +1,12 @@
+id,name,image,imageAlt,price,description,modelCode,size,weight,rating,reviewCount,Data-Category
+magnetic,Magnetic,img/fidget_magnetic-square.png,Magnetic fidget toy,4.49,A magnetic fidget toy.,TOY-SE02-PTR-PAU-PLA-BLU,120 x 140mm,42g,4.2,16,releases
+snail,Snail,img/fidget_articulated-animal.png,Articulated snail fidget toy,3.64,"An articulated snail with flexible segments, designed for hands-on sensory play.",SAMPLE-SNAIL-002,70 x 45mm,22g,4,8,releases
+keychain,Keychain,img/fidget_keychain.png,Fidget toy keychain,2.13,A compact fidget keychain designed for tactile play on the go.,SAMPLE-KEYCHAIN-003,55 x 40mm,15g,4.1,12,clearance releases
+click,Click,img/fidget_btm-printB.png,Click fidget toy,1.92,A click-style fidget with a satisfying repeated press.,TOY-CK01-OWN-KIT-PLA-WHT,50 x 50mm,20g,4.3,20,populars clearance
+sun,Sun,img/fidget_sun-sensorial.png,Sun-shaped sensory fidget toy,3.92,A sun-shaped sensory fidget designed for smooth movement and touch.,SAMPLE-SUN-005,65 x 65mm,26g,4,10,populars
+animals,Animals,img/fidget_btm-animals.png,Animal fidget toys,7.19,Animal-shaped fidgets with tactile details for playful exploration.,SAMPLE-ANIMALS-006,75 x 55mm,30g,4.5,18,trending
+spin,Spin,img/fidget_spin_axis.png,Spinning fidget toy,2.99,"A spinning fidget toy for steady, repetitive hand movement.",SAMPLE-SPIN-007,60 x 60mm,25g,4.2,14,clearance
+rubber,Rubber,img/fidget_press_rubber.png,Rubber fidget toy,3.12,"A flexible rubber fidget with a soft, squeezable feel.",SAMPLE-RUBBER-008,50 x 50mm,28g,4.1,9,
+popit,Popit,img/fidget_popit-animal.png,Animal pop-it fidget toy,2.17,An animal-shaped pop-it toy for tactile pressing and play.,SAMPLE-POPIT-009,70 x 70mm,35g,4.4,15,clickable trending
+dragon,Dragon,,Dragon flexible fidget,3.99,"An articulated dragon with flexible segments, designed for hands-on sensory play.",TOY-AN02-MEM-BED-SLK-RNB,120 x 120mm,38g,4.9,3,animals flexible
+octopus,Octopus,,Octopus articulated fidget,1.99,"An articulated octopus with flexible segments, designed for hands-on sensory play.",TOY-AN01-OWN-BED-PLA-BLU,60 x 60mm,28g,5,12,animals flexible populars

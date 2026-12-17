@@ -1,3 +1,0 @@
-jose: 10
-cesar: 50
-claudio: 80

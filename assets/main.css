@@ -1,0 +1,581 @@
+/*
+ * Student Name: Jose-Claudio Oliveira Jr
+ * Student ID: 041 008 759
+ * Course: CST8117 - Cross-Platform Web Design
+ * Semester: Fall/2026
+ * Assignment: Online Store
+ * Date Submitted: 30/Nov/2026
+ */
+
+@import url('https://fonts.googleapis.com/css?family=Fredoka|Sofia|Google+Sans|Courier+Prime');
+
+/* Defining colour palette */
+:root {
+    --primary: #FF5A36;
+    --primary-light: #F0BEB0;
+    --secondary: #6BAB90;
+    --porcelain: #FEFDF9;
+    --card: #FFF0EA;
+    --dark-grey: #20252B;
+    --grey: #69727D;
+    --light-grey: #D8D5CE;
+}
+
+
+
+/* Defining Fonts */
+p, h4, li, a {
+    font-family: 'Google Sans', sans-serif;
+}
+h1, h2, h3 {
+    font-family: 'Sofia', serif;
+}
+figcaption {
+    font-family: 'Courier Prime', monospace;
+}
+.page-title a {
+    font-family: 'Sofia', serif;
+}
+
+
+
+* {box-sizing: border-box;}
+body {
+    margin: 0;
+    padding: 0 2rem;
+    background-color: #fff5ee;
+    color: var(--dark-grey);
+}
+
+/* the navigation bars */
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.main-nav a{
+    color: var(--dark-grey);
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+.main-nav a:hover {
+    color: var(--primary);
+}
+.nav-icon {
+    /* WCAG 2.5.5 Target Size (Enhanced) [Level AAA] (ideal size 44px) */
+    width: 44px;
+    height: 44px;
+}
+.small-icon {
+    width: 67px;
+    height: 67px;
+}
+.hamburger {
+    display: none;
+}
+
+/* button .hamburger {
+    border-radius: 0;
+} */
+
+
+/* Search bar */
+.search-bar {
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--light-grey);
+    border-radius: 20px;
+    background-color: var(--porcelain);
+    display: flex;
+    box-sizing: border-box;
+    height: 2rem;
+    padding: 0.1rem 0.75rem;
+}
+
+.hero {
+    position: relative;
+    margin: 0;
+    float: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+}
+figure {
+    float: left;
+    width: 16rem;
+    display: flex;
+    margin: 0 1rem 0.5rem 0;
+    flex-direction: column;
+}
+figcaption {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+}
+
+/* .form {
+    border: 1px solid var(--light-grey);
+    border-radius: 1rem;
+    height: 25rem;
+    width: 80%;
+} */
+
+
+main {
+    max-width: 80%;
+    margin: 0.4rem auto;
+    padding: 1.5rem 3rem;
+    background-color: var(--porcelain);
+    border: 1px solid var(--light-grey);
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+main h2 {
+    margin: 1.5rem 0.8rem;
+    color: var(--secondary)
+}
+
+header {
+    max-width: 90%;
+    margin: 0 auto;
+    padding: 0 0.1rem;
+}
+header h4 {
+    padding: 0;
+    margin: auto;
+}
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* from W3School - Flex, Navigation bar, */
+.page-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand h1 {
+    margin: 0;
+}
+.brand h4 {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--grey);
+}
+.brand a {
+    display:flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/*The skip to content hidden config*/
+.skip-link {
+    position: absolute;
+    color: #fff5ee;
+    z-index: -100;
+    overflow: hidden;
+}
+.skip-link:focus {
+    top: 4rem;
+    right: 2em;
+    color: var(--primary);
+}
+/* ShoppingCart with items number */
+.cart-icon {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 3.5rem;
+    height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+}
+.cart-icon .nav-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+.cart-count-badge {
+    position: absolute;
+    top: 0.15rem;
+    left: 0.15rem;
+    z-index: 1;
+    display: inline-flex;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.25rem;
+    border: 2px solid var(--porcelain);
+    border-radius: 999px;
+    background-color: var(--primary);
+    color: #fff;
+    font: 700 0.75rem/1 'Google Sans', sans-serif;
+    white-space: nowrap;
+}
+
+.page-title h2 {
+    margin: 0.3rem 0 0;
+}
+
+h1 {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 2.8rem;
+}
+
+.store-button {
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--light-grey);
+    border-radius: var(--bs-border-radius-pill);
+    background-color: var(--secondary);
+    color: var(--dark-grey);
+    box-shadow: rgba(213, 217, 217, 0.5) 0 2px 5px 0;
+}
+.store-button:hover {
+    border-color: var(--porcelain);
+    background-color: var(--secondary);
+    color: var(--dark-grey);
+}
+/* Fixing the Hero text & adding glass effect */
+.hero hgroup {
+    position: absolute;
+    top: 50%;
+    left: clamp(1rem, 8%, 5rem);
+    z-index: 1;
+    width: min(52%, 28rem);
+    margin: 0;
+    padding: clamp(1rem, 2.4vw, 2rem);
+    color: var(--dark-grey);
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 2rem 0.3rem 2rem 0.3rem;
+    box-shadow: 0 1rem 2.5rem rgba(32, 37, 43, 0.18);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(135%);
+    transform: translateY(-50%);
+    animation: hero-float 7s ease-in-out infinite;
+}
+.hero hgroup h2 {
+    margin: 0 0 0.4rem;
+    color: var(--dark-grey);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    line-height: 1.1;
+}
+.hero hgroup h4 {
+    margin: 0 0 1rem;
+    color: var(--dark-grey);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+.hero hgroup .hero-action {
+    margin: 0;
+}
+@keyframes hero-float {
+    0%, 100% { transform: translateY(-50%); }
+    50% { transform: translateY(calc(-50% - 5px)); }
+}
+a {
+    text-decoration: none;
+}
+.vert-img {
+    width: 16rem;
+    height: 12rem;
+    margin-right: 1rem;
+    border-radius: 1rem;
+    object-fit: fill;
+}
+/* FOOTER */
+footer {
+    max-width: 90%;
+    margin: 0.5rem auto 0;
+    padding: 1.5rem 2rem 1rem 2rem;
+}
+.footer-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(9rem, 0.7fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.5rem);
+}
+.footer-columns ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.footer-nav {
+    display: block;
+}
+
+/* Source jQuery */
+.footer-nav.collapse:not(.show) {
+    display: block;
+}
+
+.footer-nav h2,
+.footer-social h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.5rem;
+}
+.sitemap-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1rem;
+}
+
+.footer-copy {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--secondary);
+    text-align: center;
+}
+.footer-columns a{
+    color: var(--dark-grey);
+    text-decoration: none;
+    margin: 0;
+}
+.footer-columns a:hover {
+    color: var(--primary);
+}
+
+/* Fixing the footer positioning */
+.footer-nav a {
+    display: inline-block;
+    padding: 0.2rem 0;
+}
+.footer-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.footer-social-links a {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--light-grey);
+    border-radius: 50%;
+    background-color: var(--porcelain);
+    color: var(--dark-grey);
+    font-size: 1.4rem;
+}
+.footer-social-links a:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+}
+.footer-social-links a:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+.footer-address {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    color: var(--dark-grey);
+    font-style: normal;
+    text-align: left;
+}
+.footer-address-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+}
+.footer-address-brand .small-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+.footer-address-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+.footer-address-item i {
+    width: 1.25rem;
+    margin-top: 0.2rem;
+    color: var(--secondary);
+    text-align: center;
+}
+.footer-address p {
+    margin: 0;
+}
+
+@media (min-width: 501px) and (max-width: 959px) {
+    footer {
+        max-width: 95%;
+        padding: 1.5rem;
+    }
+    .footer-columns {
+        grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.6fr);
+    }
+    .footer-address {
+        grid-column: 1 / -1;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    body { padding: 0; }
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background-color: #fff5ee;
+    border-bottom: 1px solid var(--light-grey);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+.page-title h4 {display: none;}
+.main-nav {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3.5rem;
+    background-color: #fff5ee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--light-grey);
+    z-index: 99;
+}
+
+/* 6.5 - columns to display CALL-TO-ACTION on the bottom of the page*/
+
+footer {max-width: 100%;}
+.footer-copy {padding-bottom: 4rem;}
+.footer-columns {
+    gap: 0;
+
+}
+.footer-nav {
+    display: block;
+    position: fixed;
+    bottom: 3.5rem;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 7rem); /* A tricky to calculate height */
+    overflow-y: auto;
+    background-color: var(--secondary);
+    padding: 1rem;
+    margin: 0;
+    border-top: 1px solid var(--light-grey);
+    z-index: 99;
+}
+
+/* Source jQuery */
+.footer-nav.collapse:not(.show) {
+    display: none;
+}
+
+.footer-social {display: none;}
+.sitemap-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* A tricky to calculate columns */
+}
+/* 6.3 - hamburguer menu*/
+/* source: https://www.w3schools.com/howto/howto_js_mobile_navbar.asp */
+.hamburger {
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    background-color: var(--light-grey);
+    height: 3.5rem;
+    width: 3.5rem;
+    z-index: 100;
+}
+.hamburger-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.cart-icon {
+    position: fixed;
+    top: 0.65rem;
+    right: 0;
+    z-index: 100;
+}
+.search-bar {
+    max-width: 8rem;
+    padding: .1rem .75rem;
+    align-items: center;
+}
+
+
+
+body {padding: 0;}
+h1 {font-size: 1.8rem;}
+main {
+    border-radius: 0;
+    max-width: 100%;
+    padding: 1rem;
+}
+.main-nav a {
+    margin-right: 1rem;
+}
+
+/* new hero */
+.hero hgroup {
+    left: 5%;
+    width: min(82%, 20rem);
+    padding: 0.9rem 1rem;
+    border-radius: 1.5rem 1.5rem 1.5rem 0.5rem;
+}
+.hero hgroup h2 {
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+}
+.hero hgroup h4 {
+    margin-bottom: 0.65rem;
+    font-size: 0.95rem;
+}
+.hero hgroup .hero-action {
+    margin: 0;
+}
+.hero hgroup .sec-btn {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+
+.footer-columns {
+    grid-template-columns: 1fr;
+}
+.skip-link:focus { right: 0;}
+}
+
+/* Accessibility option to reduce movement */
+@media (prefers-reduced-motion: reduce) {
+    .hero hgroup {
+        animation: none;
+    }
+}
+
+/* 6.1 - Medium devices (landscape phones, 500px and up) */
+@media (min-width: 500px) and (max-width: 959px) {
+/* We do not need to consider tablets at this time for this assignment. */
+}
+
+
+/* 6.1 - Large devices (desktops, 960px and up) */
+@media (min-width: 960px) {
+/* only mobile will be set. otherwise it will be desktop - not a mobile-first code */
+}
+

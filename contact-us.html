@@ -1,0 +1,98 @@
+<!--
+-- Student Name: Jose-Claudio Oliveira Jr
+-- Student ID: 041 008 759
+-- Course: CST8117 - Cross-Platform Web Design
+-- Semester: Fall/2026
+-- Assignment: Online Store
+-- Date Submitted: 30/Nov/2026
+-->
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="keywords" content="Algonquin College, CST8117, Online Store">
+      <title>Capybara-Store</title>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+      <script src="assets/scripts.js" defer></script>
+      <script src="assets/contact-form.js" defer></script>
+      <link rel="stylesheet" href="assets/main.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+  </head>
+  <body>
+  <!-- header section -->
+  <same-header></same-header>
+    <main id="main-content" class="container my-4 p-3 p-md-4">
+      <h1>Contact Us</h1>
+      <p>Send us a message and we will get back to you.</p>
+
+      <form id="contactForm" class="row g-3" novalidate>
+        <div class="col-12 col-md-6">
+          <label for="contactName" class="form-label">Name</label>
+          <input type="text" class="form-control" id="contactName" name="name" autocomplete="name" required>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="contactPhone" class="form-label">Phone</label>
+          <input type="tel" class="form-control" id="contactPhone" name="phone" autocomplete="tel" required>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="contactEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="contactEmail" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="confirmEmail" class="form-label">Confirm email</label>
+          <input type="email" class="form-control" id="confirmEmail" name="confirmEmail" autocomplete="off" required>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="birthDate" class="form-label">Date of birth</label>
+          <input type="date" class="form-control" id="birthDate" name="birthDate" autocomplete="bday" required>
+        </div>
+
+        <div class="col-12 col-md-6"> <!-- Bootstrap -->
+          <label for="contactProduct" class="form-label">Product <span class="text-muted">(optional)</span></label>
+          <select class="form-select" id="contactProduct" name="product">
+            <option value="">Select a product (optional)</option>
+            <option value="magnetic">Magnetic</option>
+            <option value="snail">Snail</option>
+            <option value="keychain">Keychain</option>
+            <option value="click">Click</option>
+            <option value="sun">Sun</option>
+            <option value="animals">Animals</option>
+            <option value="spin">Spin</option>
+            <option value="rubber">Rubber</option>
+            <option value="popit">Popit</option>
+          </select>
+        </div>
+
+        <div class="col-12"> <!-- Bootstrap -->
+          <label for="contactComments" class="form-label">Comments</label>
+          <textarea class="form-control" id="contactComments" name="comments" rows="5" required></textarea>
+        </div>
+
+        <div class="col-12"> <!-- Bootstrap -->
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="termsConsent" name="consent" required>
+            <label class="form-check-label" for="termsConsent">
+              I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>.
+            </label>
+          </div>
+        </div>
+
+        <div class="col-12 d-flex flex-wrap gap-2"> <!-- Bootstrap -->
+          <button type="submit" class="btn rounded-pill store-button">Send Message</button>
+          <button type="button" class="btn rounded-pill btn-outline-secondary" id="clearContactForm">Clear</button>
+        </div>
+
+        <p id="contactFormMessage" class="col-12 mb-0" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <same-footer></same-footer>
+  </body>
+</html>

@@ -1,0 +1,261 @@
+/*
+ * Student Name: Jose-Claudio Oliveira Jr
+ * Student ID: 041 008 759
+ * Course: CST8117 - Cross-Platform Web Design
+ * Semester: Fall/2026
+ * Assignment: Online Store
+ * Date Submitted: 30/Nov/2026
+ */
+
+.featured-products h2 {
+    margin-top: 2rem;
+}
+.featured-products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.all-products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+@media (max-width: 500px) {
+    .featured-products {
+        display: unset;
+    }
+    .all-products {
+        display: unset;
+    }
+}
+
+/*the product card*/
+.card {
+    text-align: center;
+    border: 1px solid var(--light-grey);
+    border-radius: 2rem 0.3rem 2rem 0.3rem;
+    margin: 1rem auto;
+    padding: 1rem;
+    background-color: var(--card);
+}
+.card:hover {
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+}
+.price {
+    margin: 0.5rem 0;
+    color: var(--primary);
+    font-size: 1.5rem; /* Font size 1 */
+}
+.card h3 {
+    margin: 0.3rem 0 0.5rem;
+    font-size: 1.6rem; /* Font size 2 */
+}
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 1px solid var(--light-grey);
+    border-radius: 12px;
+}
+figure {
+    margin: 0;
+}
+figure img {
+    border: 1px solid var(--card);
+    object-fit: cover;
+    width: 100%;
+    height: 20rem;
+    border-radius: 12px;
+}
+figcaption {
+    font-size: 0.8rem;
+    color: var(--grey);
+    margin-top: 0;
+}
+
+button {
+    padding: 0.7rem 1.2rem;
+    border-radius: 20px;
+    border: 1px solid var(--light-grey);
+    background-color: var(--secondary);
+    color: var(--porcelain);
+    box-shadow: rgba(213, 217, 217, .5) 0 2px 5px 0;
+}
+button:hover {
+    border: 1px solid var(--porcelain);
+    cursor: pointer;
+}
+
+/* New hamburguer */
+.hamburger,
+.hamburger:hover {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--light-grey);
+    color: inherit;
+    box-shadow: none;
+}
+.cart-control,
+.cart-control:hover {
+    padding: 0.2rem 0.35rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--secondary);
+    box-shadow: none;
+}
+.cart-control:hover {
+    color: var(--primary);
+}
+.cart-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.cart-quantity {
+    display: inline-block;
+    min-width: 1.5rem;
+    text-align: center;
+}
+.cart-feedback {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--secondary);
+    font-size: 0.85rem;
+}
+
+.sec-btn {
+    padding: 0.3rem 1.2rem;
+    border-radius: 20px;
+    border: 1px solid var(--light-grey);
+    background-color: rgba(255, 255, 255, 0.6);
+    color: grey !important;
+    box-shadow: rgba(213, 217, 217, .5) 0 2px 5px 0;
+}
+.sec-btn:hover {
+    border: 1px solid var(--primary);
+    background-color: var(--primary-light);
+}
+.sec-btn.active {
+    background-color: var(--secondary);
+    color: var(--porcelain) !important;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+.pagination button {
+    margin: 0;
+}
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.sub-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.5rem 0 1rem;
+}
+@media (max-width: 500px) {
+    .sub-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .pagination,
+    .filter-group { justify-content: center; }
+    .sort-group { align-self: center; }
+}
+.filter-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+.sort-group {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    margin-left: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 0 12px;
+}
+
+.product-image {
+    max-height: 30rem;
+    object-fit: contain;
+}
+
+/* Icons8 style for star-review */
+.checked { 
+    color: orange; 
+}
+
+.cart-page {
+    width: 100%;
+    overflow-x: auto;
+    /* source: https://www.w3schools.com/cssref/css3_pr_overflow-x.php */
+}
+
+.cart-table {
+    width: 100%;
+    /* border-collapse: collapse; */
+    font-family: 'Google Sans', sans-serif;
+}
+.cart-thumb        { 
+    width: 10%; 
+}
+.cart-item        { 
+    width: 15%; 
+}
+.cart-description { 
+    width: 40%; 
+}
+.cart-qtde        { 
+    width: 15%; 
+    text-align: right;
+}
+.cart-price       { 
+    width: 20%; 
+}
+
+.cart-table th {
+    text-align: left;
+    padding: 12px;
+    background: var(--card);
+    border-bottom: 2px solid var(--grey);
+}
+.cart-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--light-grey);
+}
+.cart-table img.cart-thumbnail {
+    width: 5rem;
+    height: 5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+@media (max-width: 500px) {
+    .cart-table .cart-description-column {display: none;}
+    .cart-thumb {width: 18%;}
+    .cart-item {width: 27%;}
+    .cart-qtde {width: 30%;}
+    .cart-price {width: 25%;}
+    .cart-table th,
+    .cart-table td {padding: 8px 4px;}
+}
+.cart-total {
+    background-color: var(--grey);
+    color: white;
+}
+.cart-taxes {
+    background-color: var(--porcelain);
+}

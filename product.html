@@ -1,0 +1,68 @@
+<!--
+-- Student Name: Jose-Claudio Oliveira Jr
+-- Student ID: 041 008 759
+-- Course: CST8117 - Cross-Platform Web Design
+-- Semester: Fall/2026
+-- Assignment: Online Store
+-- Date Submitted: 30/Nov/2026
+-->
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Algonquin College, CST8117, Online Store">
+    <title>Capybara-Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="assets/scripts.js" defer></script>
+    <script src="assets/cart.js" defer></script>
+    <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+  </head>
+  <body>
+    <same-header></same-header>
+
+    <main id="main-content" class="product-page container my-4 p-3 p-md-4">
+      <div id="product-not-found" class="alert alert-warning" role="alert" hidden>
+        <span id="product-not-found-message">Product not found.</span>
+        <a href="products.html" class="alert-link">Browse all products</a>.
+      </div>
+
+      <section id="product-detail" class="row g-4 align-items-start" hidden>
+        <div class="col-12 col-md-6">
+          <div class="border rounded-3 bg-white p-3 p-md-4 d-flex align-items-center justify-content-center">
+            <img id="product-image" class="img-fluid product-image" alt="">
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <h1 id="product-name"></h1>
+          <p id="product-price" class="price"></p>
+          <p id="product-model-row" hidden><strong>Model code:</strong> <span id="product-model"></span></p>
+          <p id="product-reviews" hidden></p>
+          <hr>
+
+          <h4>Description</h4>
+          <p id="product-description"></p>
+          <div id="product-specifications" hidden>
+            <p id="product-size-row" hidden>Product size: <em id="product-size"></em></p>
+            <p id="product-weight-row" hidden>Weight: <em id="product-weight"></em></p>
+          </div>
+
+          <hr>
+          <h4>Delivery options</h4>
+          <fieldset class="mb-3">Add your zipcode</fieldset>
+          <p><em>Note:</em></p>
+          <p>Products delivered by CanadaPost.</p>
+          <button type="button" class="btn rounded-pill store-button add-to-cart">Add to Cart</button>
+        </div>
+      </section>
+    </main>
+
+    <same-footer></same-footer>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+1. JetBrains. (n.d.). PyCharm. https://www.jetbrains.com/pycharm/
+
+2. Google Fonts. (n.d.). Sofia. https://fonts.google.com/specimen/Sofia
+
+3. Google Fonts. (n.d.). Google Fonts. https://fonts.google.com/
+
+4. Google Fonts. (n.d.). Fredoka. https://fonts.google.com/specimen/Fredoka
+
+5. How to - Mobile Navigation Menu. W3Schools. (n.d.) https://www.w3schools.com/howto/howto_js_mobile_navbar.asp
+
+6. Line Awesome. (n.d.). Line Awesome. https://icons8.com/line-awesome
+
+7. Accessibility Skip links. W3Schools. (n.d.). https://www.w3schools.com/accessibility/accessibility_skip_links.php
+
+8. CSS overflow-x Property. W3Schools. (N.d.). https://www.w3schools.com/cssref/css3_pr_overflow-x.php
+
+9. GeeksforGeeks. (2026, March 27). Validate email address using regexp in JavaScript. https://www.geeksforgeeks.org/javascript/how-to-validate-email-address-using-regexp-in-javascript/ 
+
+10. JavaScript Dates. W3Schools. (n.d.) https://www.w3schools.com/js/js_dates.asp
+
+11. MozDevNet. (n.d.-a). Web. MDN Blog RSS. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date 
+
+12. MozDevNet. (n.d.-a). Web. MDN Blog RSS. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Representing_dates_times 
+
+13. Coyier, C. (2020, March 17). A complete guide to calc() in CSS. CSS-Tricks. https://css-tricks.com/a-complete-guide-to-calc-in-css/
+
+14. Devasia, V. (2021, December 21). CSS shopping cart icon with number of items. DEV Community. https://dev.to/vinodsys/css-shopping-cart-icon-with-number-of-items-52a0   
+
+15. ekr990011. (2022, September 10). Importing a CSV (spreadsheet) file with JavaScript. DEV Community. https://dev.to/ekr990011/importing-a-csv-spreadsheet-file-with-javascript-4n67   
+
+16. jQuery Foundation. (n.d.). jQuery.ajax(). jQuery API Documentation. https://api.jquery.com/jQuery.ajax/
+
+17. MDN Web Docs. (2026, September 10). isolation. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/isolation
+
+18. Patel, P. (2026, April 3). How to calculate age in JavaScript (beyond adding or subtracting years). DEV Community. https://dev.to/priya_saas/how-to-calculate-age-in-javascript-beyond-adding-or-subtracting-years-54k1   
+
+19. Steiner, T. (2019, March 11). prefers-reduced-motion: Sometimes less movement is more. web.dev. https://web.dev/articles/prefers-reduced-motion
+
+20. Bootstrap Core Team. (2026). Bootstrap (Version 5.3.9) [Computer software]. https://getbootstrap.com/
+
+21. jQuery Team. (2026). jQuery (Version 4.1.0) [JavaScript library]. https://jquery.com/
+
+22. Angsumalee, B. (2024, June 30). Which data file format to use? CSV, JSON, Parquet, Avro, ORC. Medium. https://medium.com/@aiiaor/which-data-file-format-to-use-csv-json-parquet-avro-orc-e7a9acaaa7df
+
+23. Comeau, J. W. (2024, December 2). Next-level frosted glass with backdrop-filter. Josh W. Comeau. https://www.joshwcomeau.com/css/backdrop-filter/
