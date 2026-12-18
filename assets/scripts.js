@@ -1,9 +1,5 @@
 /*
- * Student Name: Jose-Claudio Oliveira
- * Student ID: 041 008 759
- * Course: CST8117 - Cross-Platform Web Design
- * Semester: Fall/2026
- * Assignment: Online Store
+ * Author: Jose-Claudio Oliveira
  * Date Submitted: 30/Nov/2026
  */
 
