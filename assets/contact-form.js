@@ -1,6 +1,9 @@
 /*
  * Author: Jose-Claudio Oliveira
- * Date Submitted: 30/Nov/2026
+ * Last Update: 18/Dec/2026
+ * 
+ * This script is for the contact-form only.
+ * 
  */
 
 $(document).ready(function () {

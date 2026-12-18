@@ -1,15 +1,15 @@
 /*
  * Author: Jose-Claudio Oliveira Jr
- * Version 2.0: 30/Nov/2026
+ * Last update: 18/Dec/2026
  */
 
 @import url('https://fonts.googleapis.com/css?family=Fredoka|Audiowide|Google+Sans|Courier+Prime');
 
 /* Defining colour palette */
 :root {
-    --primary: #FF5A36;
+    --primary: #9e30cd;
     --primary-light: #F0BEB0;
-    --secondary: #6BAB90;
+    --secondary: #18659c;
     --porcelain: #FEFDF9;
     --card: #FFF0EA;
     --dark-grey: #20252B;
@@ -20,13 +20,13 @@
 
 
 /* Defining Fonts */
-p, h4, li, a {
+p, li, a, h3 {
     font-family: 'Google Sans', sans-serif;
 }
-h1, h2, h3 {
+h1, h2 {
     font-family: 'Audiowide', serif;
 }
-figcaption {
+figcaption, h4 {
     font-family: 'Courier Prime', monospace;
 }
 .page-title a {
@@ -147,6 +147,7 @@ header {
 header h4 {
     padding: 0;
     margin: auto;
+    font-size: 0.875rem;
 }
 .top-header {
     display: flex;
@@ -235,13 +236,13 @@ h1 {
     border: 1px solid var(--light-grey);
     border-radius: var(--bs-border-radius-pill);
     background-color: var(--secondary);
-    color: var(--dark-grey);
+    color: var(--light-grey);
     box-shadow: rgba(213, 217, 217, 0.5) 0 2px 5px 0;
 }
 .store-button:hover {
     border-color: var(--porcelain);
     background-color: var(--secondary);
-    color: var(--dark-grey);
+    color: var(--porcelain);
 }
 /* Fixing the Hero text & adding glass effect */
 .hero hgroup {
@@ -298,7 +299,7 @@ footer {
 }
 .footer-columns {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(9rem, 0.7fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(9rem, 1.2fr) minmax(0, 0.7fr);
     align-items: start;
     gap: clamp(1rem, 3vw, 2.5rem);
 }
@@ -321,11 +322,17 @@ footer {
     margin: 0 0 0.85rem;
     font-size: 1.5rem;
 }
+.footer-social {
+    justify-self: end;
+    text-align: right;
+}
 .sitemap-links {
     display: grid;
+    color: white !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.35rem 1rem;
 }
+
 
 .footer-copy {
     margin: 2rem 0 0;
@@ -342,6 +349,7 @@ footer {
     color: var(--primary);
 }
 
+
 /* Fixing the footer positioning */
 .footer-nav a {
     display: inline-block;
@@ -350,6 +358,7 @@ footer {
 .footer-social-links {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 0.65rem;
 }
 .footer-social-links a {
@@ -477,12 +486,13 @@ footer {max-width: 100%;}
     display: none;
 }
 
-.footer-social {display: none;}
+.footer-social {
+    display: none;
+}
 .sitemap-links {
     grid-template-columns: repeat(2, minmax(0, 1fr)); /* A tricky to calculate columns */
 }
-/* 6.3 - hamburguer menu*/
-/* source: https://www.w3schools.com/howto/howto_js_mobile_navbar.asp */
+
 .hamburger {
     border: 0;
     padding: 0;
@@ -513,7 +523,9 @@ footer {max-width: 100%;}
     padding: .1rem .75rem;
     align-items: center;
 }
-
+.sitemap-links a {
+    color: var(--porcelain);
+}
 
 
 body {padding: 0;}
@@ -527,7 +539,6 @@ main {
     margin-right: 1rem;
 }
 
-/* new hero */
 .hero hgroup {
     left: 5%;
     width: min(82%, 20rem);

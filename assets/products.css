@@ -1,6 +1,6 @@
 /*
  * Author: Jose-Claudio Oliveira Jr
- * Date Submitted: 30/Nov/2026
+ * Last update: 18/Dec/2026
  */
 
 .featured-products h2 {
@@ -41,11 +41,11 @@
 .price {
     margin: 0.5rem 0;
     color: var(--primary);
-    font-size: 1.5rem; /* Font size 1 */
+    font-size: 1.5rem;
 }
 .card h3 {
     margin: 0.3rem 0 0.5rem;
-    font-size: 1.6rem; /* Font size 2 */
+    font-size: 1.6rem;
 }
 .card img {
     width: 100%;
@@ -130,8 +130,9 @@ button:hover {
     box-shadow: rgba(213, 217, 217, .5) 0 2px 5px 0;
 }
 .sec-btn:hover {
-    border: 1px solid var(--primary);
-    background-color: var(--primary-light);
+    border: 1px solid var(--porcelain);
+    background-color: var(--secondary);
+    color: var(--porcelain) !important;
 }
 .sec-btn.active {
     background-color: var(--secondary);
@@ -196,12 +197,10 @@ button:hover {
 .cart-page {
     width: 100%;
     overflow-x: auto;
-    /* source: https://www.w3schools.com/cssref/css3_pr_overflow-x.php */
 }
 
 .cart-table {
     width: 100%;
-    /* border-collapse: collapse; */
     font-family: 'Google Sans', sans-serif;
 }
 .cart-thumb        { 

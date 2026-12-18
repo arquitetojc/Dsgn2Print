@@ -1,6 +1,9 @@
 /*
  * Author: Jose-Claudio Oliveira
- * Date Submitted: 30/Nov/2026
+ * Last update: 18/Dec/2026
+ * 
+ * This script is to manage the shopping cart.
+ * 
  */
 
 $(function () {

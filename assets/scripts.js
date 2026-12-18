@@ -1,6 +1,9 @@
 /*
  * Author: Jose-Claudio Oliveira
- * Date Submitted: 30/Nov/2026
+ * Last update: 18/Dec/2026
+ * 
+ * This script handles the header and footer components, as well as product catalog management, search, filtering, sorting, and pagination.
+ * 
  */
 
 /* source code ... Inspired in WordPress */
@@ -12,10 +15,8 @@ class Header extends HTMLElement {
           <div class="top-header">
             <!-- Accessibility WCAG 2.4.1 (Bypass Blocks, Level A) -->
             <a href="#main-content" class="skip-link">Skip to Content</a>
-            <!-- source: https://www.w3schools.com/accessibility/accessibility_skip_links.php -->
             
             <!-- Hamburger - Modile-only-->
-            <!-- icons from icons8.com under CDN77 free licence -->
             <button type="button" class="hamburger"
                     data-bs-toggle="collapse"
                     data-bs-target="#cheeseburger"
@@ -23,7 +24,7 @@ class Header extends HTMLElement {
                     aria-expanded="false"
                     aria-label="Toggle sitemap">
                 <img class="hamburger-icon" 
-                    src="https://img.icons8.com/plasticine/100/menu.png" 
+                    src="https://img.icons8.com/fluency/48/menu-squared-2.png" 
                     alt="menu"/>
             </button>
             <!-- Page title -->
@@ -31,10 +32,10 @@ class Header extends HTMLElement {
                 <div class="brand">
                   <a href="index.html">
                     <img class="small-icon" src="img/square_logo.png" alt="capybara"/>
-                    <h1>Capybara Store</h1>
+                    <h1>Dsgn2Print</h1>
                   </a>
                 </div>
-                <h4>Your Online Peace of Mind Store</h4>
+                <h4>Your Online 3D Printing Store</h4>
             </div>
             <!-- main-nav navigation bar  -->
             <nav class="main-nav">
@@ -45,7 +46,7 @@ class Header extends HTMLElement {
                 <!-- icons from icons8.com under CDN77 free licence -->
                 <a href="cart.html" class="cart-icon" aria-label="Shopping cart">
                   <img class="nav-icon"
-                     src="https://img.icons8.com/clouds/100/shopping-cart.png"
+                     src="https://img.icons8.com/arcade/64/shopping-cart--v1.png"
                      alt=""
                      title="Cart"/>
                 </a>
@@ -64,6 +65,18 @@ class Footer extends HTMLElement {
 <!-- footer section -->
   <footer>
     <div class="footer-columns">
+
+          <address class="footer-address">
+        <a class="footer-address-brand" href="about-us.html">
+          <!-- <img class="small-icon" src="https://img.icons8.com/clouds/100/shop.png" alt=""> -->
+          <h3>Proudly Canadian</h3>
+          <img class="small-icon" src="https://img.icons8.com/stickers/60/canada.png" alt="">
+        </a>
+        <p class="footer-address-item"><i class="las la-map-marker-alt" aria-hidden="true"></i><span>Land Acknowledgement Statement</span></p>
+        <p class="footer-address-item"><i class="las la-map-marker-alt" aria-hidden="true"></i><span>160 Elgin Street, Ottawa</span></p>
+        <p class="footer-address-item"><i class="las la-phone" aria-hidden="true"></i><a href="tel:+16135551111">+1 613 555 1111</a></p>
+      </address>
+
       <section class="footer-nav collapse" id="cheeseburger">
         <h2>Sitemap</h2>
         <nav aria-label="Footer sitemap">
@@ -81,25 +94,16 @@ class Footer extends HTMLElement {
         <h2 id="footer-social-heading">Follow Us</h2>
         <ul class="footer-social-links">
           <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="lab la-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a></li>
-          <li><a href="#" aria-label="Twitter" title="Twitter"><i class="lab la-twitter" aria-hidden="true"></i><span class="visually-hidden">Twitter</span></a></li>
-          <li><a href="#" aria-label="Instagram" title="Instagram"><i class="lab la-instagram" aria-hidden="true"></i><span class="visually-hidden">Instagram</span></a></li>
-          <li><a href="#" aria-label="YouTube" title="YouTube"><i class="lab la-youtube" aria-hidden="true"></i><span class="visually-hidden">YouTube</span></a></li>
-          <li><a href="#" aria-label="TikTok" title="TikTok"><i class="las la-music" aria-hidden="true"></i><span class="visually-hidden">TikTok</span></a></li>
-          <li><a href="#" aria-label="Discord" title="Discord"><i class="lab la-discord" aria-hidden="true"></i><span class="visually-hidden">Discord</span></a></li>
+          <!--li><a href="#" aria-label="Instagram" title="Instagram"><i class="lab la-instagram" aria-hidden="true"></i><span class="visually-hidden">Instagram</span></a></li>
+          <li><a href="#" aria-label="YouTube" title="YouTube"><i class="lab la-youtube" aria-hidden="true"></i><span class="visually-hidden">YouTube</span></a></li-->
+          <li><a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><i class="lab la-tiktok" aria-hidden="true"></i><span class="visually-hidden">TikTok</span></a></li>
         </ul>
       </section>
-      <address class="footer-address">
-        <a class="footer-address-brand" href="about-us.html">
-          <img class="small-icon" src="https://img.icons8.com/clouds/100/shop.png" alt="">
-          <span>Proudly Canadian</span>
-          <img class="small-icon" src="https://img.icons8.com/stickers/60/canada.png" alt="">
-        </a>
-        <p class="footer-address-item"><i class="las la-map-marker-alt" aria-hidden="true"></i><span>Land Acknowledgement Statement</span></p>
-        <p class="footer-address-item"><i class="las la-map-marker-alt" aria-hidden="true"></i><span>160 Elgin Street, Ottawa</span></p>
-        <p class="footer-address-item"><i class="las la-phone" aria-hidden="true"></i><a href="tel:+16135551111">+1 613 555 1111</a></p>
-      </address>
+
+
+
     </div>
-    <p class="footer-copy">&copy; 2026 Capybara Store. All rights reserved.</p>
+    <p class="footer-copy">&copy; 2026 Dsgn2Print. All rights reserved.</p>
   </footer>
         `;
     }
@@ -201,7 +205,6 @@ $(function () {
     "reviewCount",
     "Data-Category"
   ];
-  const validCategories = new Set(["populars", "clearance", "releases"]);
 
   function showProductError(message) {
     $productErrorMessage.text(message);
@@ -380,7 +383,7 @@ $(function () {
         || (rating !== null && (!Number.isFinite(rating) || rating < 0 || rating > 5))
         || (reviewCount !== null && (!Number.isSafeInteger(reviewCount) || reviewCount < 0))
         || (rating === null) !== (reviewCount === null)
-        || categories.some((category) => !validCategories.has(category))
+        || categories.some((category) => !/^[a-z0-9-]+$/.test(category))
       ) {
         throw new TypeError(`Product CSV row ${rowNumber} contains invalid product data.`);
       }
