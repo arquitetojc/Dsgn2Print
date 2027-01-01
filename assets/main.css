@@ -205,7 +205,7 @@ header h4 {
 .cart-count-badge {
     position: absolute;
     top: 0.15rem;
-    left: 0.15rem;
+    right: 0.15rem;
     z-index: 1;
     display: inline-flex;
     min-width: 1.4rem;

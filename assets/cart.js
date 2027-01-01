@@ -210,7 +210,10 @@ $(function () {
     const $product = $button.closest("[data-product-id]");
     const id = $product.attr("data-product-id");
     const name = $product.find("h3, h1").first().text().trim();
-    const priceText = $product.find(".price").first().text().replace(/[^0-9.]/g, "");
+    const $price = $product.find(".price").first();
+    const priceText = $price.attr("data-current-price")
+      || $price.find(".current-price").text()
+      || $price.text().replace(/[^0-9.]/g, "");
     const image = $product.find("img").first().attr("src");
     const price = Number.parseFloat(priceText);
     const product = { id, name, image, price, quantity: 1 };

@@ -180,8 +180,9 @@ $(function () {
   const $productDetail = $("#product-detail");
   const $catalog = $(".all-products");
   const $cartItems = $("#cart-items");
+  const $featuredProducts = $(".featured-products .card");
 
-  if (!$productDetail.length && !$catalog.length && !$cartItems.length) {
+  if (!$productDetail.length && !$catalog.length && !$cartItems.length && !$featuredProducts.length) {
     return;
   }
 
@@ -203,7 +204,9 @@ $(function () {
     "weight",
     "rating",
     "reviewCount",
-    "Data-Category"
+    "Group",
+    "discount",
+    "released"
   ];
 
   function showProductError(message) {
@@ -226,12 +229,99 @@ $(function () {
     }
   }
 
+  function parseReleaseDate(value) {
+    const match = /^(\d{2})-([A-Za-z]{3})-(\d{4})$/.exec(value);
+    const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+    if (!match) {
+      return null;
+    }
+
+    const day = Number(match[1]);
+    const month = months.indexOf(match[2].toLowerCase());
+    const year = Number(match[3]);
+    if (month === -1) {
+      return null;
+    }
+
+    const timestamp = Date.UTC(year, month, day);
+    const date = new Date(timestamp);
+    return date.getUTCFullYear() === year
+      && date.getUTCMonth() === month
+      && date.getUTCDate() === day
+      ? timestamp
+      : null;
+  }
+
+  function renderPrice($element, product) {
+    $element
+      .attr("data-current-price", product.currentPrice.toFixed(2))
+      .empty();
+
+    if (product.discount > 0) {
+      $element.append($("<s>", {
+        class: "original-price",
+        text: `$${product.price.toFixed(2)}`
+      }));
+    }
+
+    $element.append($("<span>", {
+      class: "current-price",
+      text: `$${product.currentPrice.toFixed(2)}`
+    }));
+  }
+
+  function createProductRating(product) {
+    if (!Number.isFinite(product.rating)) {
+      return null;
+    }
+
+    const $stars = $("<span>", {
+      class: "product-rating-stars",
+      "aria-hidden": "true"
+    });
+    for (let star = 1; star <= 5; star += 1) {
+      $stars.append($("<i>", {
+        class: `las la-star${star <= Math.round(product.rating) ? " checked" : ""}`
+      }));
+    }
+
+    return $("<p>", { class: "product-rating" })
+      .append($stars)
+      .append($("<span>", { text: product.rating.toFixed(1) }));
+  }
+
+  function formatSince(product) {
+    if (!Number.isFinite(product.releasedTimestamp)) {
+      return "";
+    }
+
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const date = new Date(product.releasedTimestamp);
+    return `Since ${months[date.getUTCMonth()]}-${date.getUTCFullYear()}`;
+  }
+
+  function createProductSince(product) {
+    const since = formatSince(product);
+    return since ? $("<p>", { class: "product-since", text: since }) : null;
+  }
+
   function createProductCard(product) {
     const $card = $("<div>", { class: "card" })
-      .attr("data-product-id", product.id);
+      .attr({
+        "data-product-id": product.id,
+        "data-discount": product.discount,
+        "data-released": product.releasedTimestamp
+      });
 
-    if (product.dataCategory) {
-      $card.attr("data-categories", product.dataCategory);
+    if (Number.isFinite(product.rating)) {
+      $card.attr("data-rating", product.rating);
+    }
+    if (Number.isInteger(product.reviewCount)) {
+      $card.attr("data-review-count", product.reviewCount);
+    }
+    if (product.group) {
+      $card.attr("data-group", product.group);
     }
 
     const $image = $("<img>", {
@@ -242,17 +332,26 @@ $(function () {
     const $link = $("<a>", {
       href: `product.html?id=${encodeURIComponent(product.id)}`
     }).append($("<h3>", { text: product.name }));
-    const $price = $("<p>", {
-      class: "price",
-      text: `$${product.price.toFixed(2)}`
-    });
+    const $price = $("<p>", { class: "price" });
+    renderPrice($price, product);
+    const $cardContent = [$image, $link];
+    const $rating = createProductRating(product);
+    if ($rating) {
+      $cardContent.push($rating);
+    }
+    const $since = createProductSince(product);
+    if ($since) {
+      $cardContent.push($since);
+    }
+    $cardContent.push($price);
     const $addToCart = $("<button>", {
       type: "button",
       class: "btn rounded-pill store-button add-to-cart",
       text: "Add to Cart"
     });
+    $cardContent.push($addToCart);
 
-    return $card.append($image, $link, $price, $addToCart);
+    return $card.append(...$cardContent);
   }
 
   function parseProductCsv(csvText) {
@@ -365,12 +464,15 @@ $(function () {
         weight,
         ratingText,
         reviewCountText,
-        dataCategory
+        group,
+        discountText,
+        released
       ] = values;
       const price = Number(priceText);
       const rating = ratingText === "" ? null : Number(ratingText);
       const reviewCount = reviewCountText === "" ? null : Number(reviewCountText);
-      const categories = dataCategory ? dataCategory.split(/\s+/) : [];
+      const discount = discountText === "" ? NaN : Number(discountText);
+      const releasedTimestamp = released === "" ? null : parseReleaseDate(released);
 
       if (
         !/^[a-z0-9-]+$/.test(id)
@@ -383,7 +485,11 @@ $(function () {
         || (rating !== null && (!Number.isFinite(rating) || rating < 0 || rating > 5))
         || (reviewCount !== null && (!Number.isSafeInteger(reviewCount) || reviewCount < 0))
         || (rating === null) !== (reviewCount === null)
-        || categories.some((category) => !/^[a-z0-9-]+$/.test(category))
+        || !Number.isFinite(discount)
+        || discount < 0
+        || discount >= 1
+        || (released !== "" && releasedTimestamp === null)
+        || /[\u0000-\u001f\u007f]/.test(group)
       ) {
         throw new TypeError(`Product CSV row ${rowNumber} contains invalid product data.`);
       }
@@ -397,13 +503,17 @@ $(function () {
         image,
         imageAlt,
         price,
+        currentPrice: Math.round(price * (1 - discount) * 100) / 100,
         description,
         modelCode,
         size,
         weight,
         rating,
         reviewCount,
-        dataCategory
+        group,
+        discount,
+        released,
+        releasedTimestamp
       };
     });
 
@@ -440,6 +550,26 @@ $(function () {
         $catalogLoading.prop("hidden", true);
       }
 
+      if ($featuredProducts.length) {
+        $featuredProducts.each(function () {
+          const $card = $(this);
+          const product = products[$card.attr("data-product-id")];
+          if (product) {
+            renderPrice($card.find(".price"), product);
+            $card.find(".product-rating, .product-since").remove();
+            const $title = $card.children("h3").first();
+            const $rating = createProductRating(product);
+            if ($rating) {
+              $rating.insertAfter($title);
+            }
+            const $since = createProductSince(product);
+            if ($since) {
+              ($rating || $title).after($since);
+            }
+          }
+        });
+      }
+
       if ($cartItems.length) {
         $cartProductError.prop("hidden", true).text("");
       }
@@ -460,12 +590,13 @@ $(function () {
 
       $productDetail
         .attr("data-product-id", product.id)
+        .attr("data-current-price", product.currentPrice.toFixed(2))
         .prop("hidden", false);
       $("#product-image")
         .attr("src", product.image)
         .attr("alt", product.imageAlt);
       $("#product-name").text(product.name);
-      $("#product-price").text(`$${product.price.toFixed(2)}`);
+      renderPrice($("#product-price"), product);
       $("#product-description").text(product.description);
       $("title").text(`${product.name} | Capybara Store`);
 
@@ -500,6 +631,9 @@ $(function () {
         $("<em>", { text: `(${product.reviewCount} reviews)` }).appendTo($reviews);
         $reviews.prop("hidden", false);
       }
+      $("#product-since")
+        .text(formatSince(product))
+        .prop("hidden", !Number.isFinite(product.releasedTimestamp));
     })
     .fail(function (jqXHR, textStatus, errorThrown) {
       console.error("Product CSV could not be loaded.", errorThrown || textStatus);
@@ -546,16 +680,17 @@ $(function () {
 
   let $cards = $catalog.children(".card");
   let catalogReady = $cards.length > 0;
-  const $filters = $(".filter-group [data-filter]");
   const $sort = $(".sort-select");
   const $pagination = $(".pagination");
-  const $pageButtons = $pagination.find("[data-page]");
+  const $pageNumbers = $pagination.find(".page-number-buttons");
   const $previous = $pagination.find('[data-page-action="previous"]');
   const $next = $pagination.find('[data-page-action="next"]');
+  const $tagFilters = $(".tag-filter-options");
   const $noResults = $("#no-results");
   const $filterStatus = $("#filter-status");
-  const productsPerPage = 3;
-  let activeFilter = "all";
+  const desktopMedia = window.matchMedia("(min-width: 992px)");
+  let productsPerPage = desktopMedia.matches ? 12 : 3;
+  let activeGroup = "all";
   let currentPage = 1;
 
   function getProductName(card) {
@@ -563,13 +698,50 @@ $(function () {
   }
 
   function getProductPrice(card) {
-    const price = $(card).find(".price").text().replace(/[^0-9.]/g, "");
+    const price = $(card).find(".price").attr("data-current-price");
     return Number.parseFloat(price) || 0;
+  }
+
+  function getCardNumber(card, attribute) {
+    const value = $(card).attr(attribute);
+    if (value === undefined) {
+      return null;
+    }
+
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  }
+
+  function compareDescending(first, second) {
+    if (first === null) {
+      return second === null ? 0 : 1;
+    }
+    if (second === null) {
+      return -1;
+    }
+
+    return second - first;
   }
 
   function compareProducts(first, second) {
     const sortOrder = $sort.val();
     const nameOrder = getProductName(first).localeCompare(getProductName(second));
+
+    if (sortOrder === "populars") {
+      return compareDescending(getCardNumber(first, "data-rating"), getCardNumber(second, "data-rating"))
+        || compareDescending(getCardNumber(first, "data-review-count"), getCardNumber(second, "data-review-count"))
+        || nameOrder;
+    }
+
+    if (sortOrder === "clearance") {
+      return compareDescending(getCardNumber(first, "data-discount"), getCardNumber(second, "data-discount"))
+        || nameOrder;
+    }
+
+    if (sortOrder === "releases") {
+      return compareDescending(getCardNumber(first, "data-released"), getCardNumber(second, "data-released"))
+        || nameOrder;
+    }
 
     if (sortOrder === "price-up") {
       return getProductPrice(first) - getProductPrice(second) || nameOrder;
@@ -590,12 +762,12 @@ $(function () {
     const query = String($search.val() ?? "").trim().toLowerCase();
     const orderedCards = $cards.get().sort(compareProducts);
     const matchingCards = orderedCards.filter(function (card) {
-      const categories = String($(card).attr("data-categories") ?? "").split(/\s+/);
-      const matchesFilter = activeFilter === "all" || categories.includes(activeFilter);
-      const productText = $(card).find("h3, .price").text().toLowerCase();
+      const group = String($(card).attr("data-group") ?? "");
+      const matchesGroup = activeGroup === "all" || group === activeGroup;
+      const productText = $(card).find("h3, .current-price").text().toLowerCase();
       const matchesSearch = productText.includes(query);
 
-      return matchesFilter && matchesSearch;
+      return matchesGroup && matchesSearch;
     });
     const pageCount = Math.max(1, Math.ceil(matchingCards.length / productsPerPage));
 
@@ -604,15 +776,19 @@ $(function () {
     $cards.hide();
     $(matchingCards.slice((currentPage - 1) * productsPerPage, currentPage * productsPerPage)).show();
 
-    $pageButtons.each(function () {
-      const page = Number($(this).attr("data-page"));
+    const pageButtons = Array.from({ length: pageCount }, (_, index) => {
+      const page = index + 1;
       const isCurrentPage = page === currentPage;
 
-      $(this)
-        .prop("hidden", page > pageCount)
-        .toggleClass("active", isCurrentPage)
-        .attr("aria-current", isCurrentPage ? "page" : null);
+      return $("<button>", {
+        type: "button",
+        class: `sec-btn${isCurrentPage ? " active" : ""}`,
+        "data-page": page,
+        "aria-current": isCurrentPage ? "page" : null,
+        text: page
+      });
     });
+    $pageNumbers.empty().append(pageButtons);
     $previous.prop("disabled", currentPage === 1);
     $next.prop("disabled", currentPage === pageCount);
     $noResults.prop("hidden", matchingCards.length !== 0);
@@ -635,6 +811,21 @@ $(function () {
     catalogReady = $cards.length > 0;
 
     if (catalogReady) {
+      const groups = [...new Set($cards.map(function () {
+        return String($(this).attr("data-group") ?? "");
+      }).get().filter(Boolean))].sort((first, second) => first.localeCompare(second));
+      activeGroup = groups.includes("Toys") ? "Toys" : "all";
+      $tagFilters.find('[data-group-filter="all"]')
+        .toggleClass("active", activeGroup === "all")
+        .attr("aria-pressed", String(activeGroup === "all"));
+      const groupButtons = groups.map((group) => $("<button>", {
+        type: "button",
+        class: `sec-btn${group === activeGroup ? " active" : ""}`,
+        "data-group-filter": group,
+        "aria-pressed": String(group === activeGroup),
+        text: group
+      }));
+      $tagFilters.append(groupButtons);
       renderProducts();
     }
   }
@@ -644,10 +835,12 @@ $(function () {
     renderProducts();
   });
 
-  $filters.on("click", function () {
-    activeFilter = String($(this).attr("data-filter"));
+  $tagFilters.on("click", "[data-group-filter]", function () {
+    activeGroup = String($(this).attr("data-group-filter"));
     currentPage = 1;
-    $filters.removeClass("active").attr("aria-pressed", "false");
+    $tagFilters.find("[data-group-filter]")
+      .removeClass("active")
+      .attr("aria-pressed", "false");
     $(this).addClass("active").attr("aria-pressed", "true");
     renderProducts();
   });
@@ -673,4 +866,13 @@ $(function () {
     $(document).one("products:loaded", initializeCatalog);
     initializeCatalog();
   }
+
+  $(window).on("resize", function () {
+    const nextProductsPerPage = desktopMedia.matches ? 12 : 3;
+    if (nextProductsPerPage !== productsPerPage) {
+      productsPerPage = nextProductsPerPage;
+      currentPage = 1;
+      renderProducts();
+    }
+  });
 });

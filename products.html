@@ -23,39 +23,34 @@
     <same-header></same-header>
 
     <main>
-      <h1>Products</h1>
-
-      <!-- Top filters & pagination -->
-      <div class="sub-nav">
-        <div class="pagination" aria-label="Product pages">
-          <button type="button" class="sec-btn" data-page-action="previous">Previous</button>
-          <button type="button" class="sec-btn active" data-page="1" aria-current="page">1</button>
-          <button type="button" class="sec-btn" data-page="2">2</button>
-          <button type="button" class="sec-btn" data-page="3">3</button>
-          <button type="button" class="sec-btn" data-page-action="next">Next</button>
-        </div>
-
-        <!-- Filter Group -->
-        <div class="filter-group" aria-label="Filter products">
-          <button type="button" class="sec-btn active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="sec-btn" data-filter="populars" aria-pressed="false">Populars</button>
-          <button type="button" class="sec-btn" data-filter="clearance" aria-pressed="false">Clearance</button>
-          <button type="button" class="sec-btn" data-filter="releases" aria-pressed="false">New Releases</button>
-        </div>
-
-        <!-- Sort Dropdown / Button -->
-        <div class="sort-group">
-          <div class="sort-select-wrapper">
-            <svg class="sort-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 18V4"/></svg>
-            <select class="sort-select" aria-label="Sort products">
-              <option value="alphabetical">A->Z</option>
-              <option value="reverse-alphabetical">Z->A</option>
-              <option value="price-up">Price (lowest first)</option>
-              <option value="price-down">Price (highest first)</option>
-            </select>
+      <div class="catalog-toolbar">
+        <div class="catalog-toolbar-main">
+          <div class="catalog-heading-row">
+            <h1>Products</h1>
+          </div>
+          <div class="catalog-side-controls">
+            <div class="sort-group">
+              <div class="sort-select-wrapper">
+                <svg class="sort-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 18V4"/></svg>
+                <select class="sort-select" aria-label="Sort products">
+                  <option value="populars" selected>Populars</option>
+                  <option value="clearance">Clearance</option>
+                  <option value="releases">New Releases</option>
+                  <option value="alphabetical">A->Z</option>
+                  <option value="reverse-alphabetical">Z->A</option>
+                  <option value="price-up">Price (lowest first)</option>
+                  <option value="price-down">Price (highest first)</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
-
+        <div class="tag-filter-group" aria-label="Filter products by collection">
+          <span class="filter-label">Collections</span>
+          <div class="tag-filter-options">
+            <button type="button" class="sec-btn" data-group-filter="all" aria-pressed="false">All collections</button>
+          </div>
+        </div>
       </div>
 
       <p id="catalog-loading" role="status">Loading products...</p>
@@ -64,6 +59,11 @@
       </p>
       <section class="all-products" aria-label="All products">
       </section>
+      <nav class="pagination" aria-label="Product pages">
+        <button type="button" class="sec-btn" data-page-action="previous">Previous</button>
+        <div class="page-number-buttons"></div>
+        <button type="button" class="sec-btn" data-page-action="next">Next</button>
+      </nav>
       <p id="no-results" role="status" hidden>No products match your search and filters.</p>
       <p id="filter-status" class="visually-hidden" aria-live="polite"></p>
     </main>
